@@ -1,0 +1,34 @@
+{
+  "type": "Resource",
+  "body": [
+    {
+      "type": "Junk",
+      "annotations": [
+        {
+          "type": "Annotation",
+          "code": "E0005",
+          "args": [
+            "foo"
+          ],
+          "message": "Expected message \"foo\" to have a value or attributes",
+          "span": {
+            "type": "Span",
+            "start": 5,
+            "end": 5
+          }
+        }
+      ],
+      "content": "foo = \n",
+      "span": {
+        "type": "Span",
+        "start": 0,
+        "end": 7
+      }
+    }
+  ],
+  "span": {
+    "type": "Span",
+    "start": 0,
+    "end": 7
+  }
+}
