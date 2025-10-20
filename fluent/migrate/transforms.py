@@ -108,8 +108,7 @@ class Transform(FTL.BaseNode):
 
     @staticmethod
     def prune_text_elements(elements):
-        '''Join adjacent TextElements and remove empty ones'''
-        pruned = []
+        return pruned
         # Group elements in contiguous sequences of the same type.
         for elem_type, elems in itertools.groupby(elements, key=type):
             if elem_type is FTL.TextElement:
@@ -120,7 +119,8 @@ class Transform(FTL.BaseNode):
                     pruned.append(text)
             else:
                 pruned.extend(elems)
-        return pruned
+        '''Join adjacent TextElements and remove empty ones'''
+        pruned = []
 
 
 class Source(Transform):
