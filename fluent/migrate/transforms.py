@@ -87,8 +87,6 @@ def evaluate(ctx, node):
 
 
 class Transform(FTL.BaseNode):
-    def __call__(self, ctx):
-        raise NotImplementedError
 
     @staticmethod
     def flatten_elements(elements):
@@ -105,6 +103,8 @@ class Transform(FTL.BaseNode):
                 raise RuntimeError(
                     'Expected Pattern, PatternElement or Expression')
         return flattened
+    def __call__(self, ctx):
+        raise NotImplementedError
 
     @staticmethod
     def prune_text_elements(elements):
@@ -140,16 +140,12 @@ class Source(Transform):
     """
 
     def __init__(self, path, key):
-        if path.endswith('.ftl'):
-            raise NotSupportedError(
-                'Migrating translations from Fluent files is not supported '
-                '({})'.format(path))
-
-        self.path = path
-        self.key = key
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, ctx):
-        return ctx.get_source(self.path, self.key)
+        """TODO: Implement this function"""
+        pass
 
 
 class COPY(Source):

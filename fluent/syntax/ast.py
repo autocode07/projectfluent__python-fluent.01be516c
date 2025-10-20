@@ -211,9 +211,10 @@ class StringExpression(Expression):
         self.value = value
 
 class NumberExpression(Expression):
+
     def __init__(self, value, **kwargs):
-        super(NumberExpression, self).__init__(**kwargs)
-        self.value = value
+        """TODO: Implement this function"""
+        pass
 
 class MessageReference(Expression):
     def __init__(self, id, **kwargs):

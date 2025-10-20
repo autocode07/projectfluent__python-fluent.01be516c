@@ -11,99 +11,101 @@ class FTLParserStream(ParserStream):
     last_comment_zero_four_syntax = False
 
     def skip_inline_ws(self):
-        while self.ch:
-            if self.ch not in INLINE_WS:
-                break
-            self.next()
+        """TODO: Implement this function"""
+        pass
 
     def peek_inline_ws(self):
-        ch = self.current_peek()
-        while ch:
-            if ch not in INLINE_WS:
-                break
-            ch = self.peek()
+        """TODO: Implement this function"""
+        pass
 
     def skip_blank_lines(self):
-        while True:
-            self.peek_inline_ws()
-
-            if self.current_peek_is('\n'):
-                self.skip_to_peek()
-                self.next()
-            else:
-                self.reset_peek()
-                break
+        """TODO: Implement this function"""
+        pass
 
     def peek_blank_lines(self):
-        while True:
-            line_start = self.get_peek_index()
-
-            self.peek_inline_ws()
-
-            if self.current_peek_is('\n'):
-                self.peek()
-            else:
-                self.reset_peek(line_start)
-                break
+        """TODO: Implement this function"""
+        pass
 
     def skip_indent(self):
-        self.skip_blank_lines()
-        self.skip_inline_ws()
+        """TODO: Implement this function"""
+        pass
 
     def expect_char(self, ch):
-        if self.ch == ch:
-            self.next()
-            return True
-
-        if ch == '\n':
-            # Unicode Character 'SYMBOL FOR NEWLINE' (U+2424)
-            raise ParseError('E0003', '\u2424')
-
-        raise ParseError('E0003', ch)
+        """TODO: Implement this function"""
+        pass
 
     def expect_indent(self):
-        self.expect_char('\n')
-        self.skip_blank_lines()
-        self.expect_char(' ')
-        self.skip_inline_ws()
+        """TODO: Implement this function"""
+        pass
 
     def take_char_if(self, ch):
-        if self.ch == ch:
-            self.next()
-            return True
-        return False
+        """TODO: Implement this function"""
+        pass
 
     def take_char(self, f):
-        ch = self.ch
-        if ch is not None and f(ch):
-            self.next()
-            return ch
-        return None
+        """TODO: Implement this function"""
+        pass
 
     def is_char_id_start(self, ch=None):
-        if ch is None:
-            return False
-
-        cc = ord(ch)
-        return (cc >= 97 and cc <= 122) or \
-               (cc >= 65 and cc <= 90)
+        """TODO: Implement this function"""
+        pass
 
     def is_entry_id_start(self):
-        if self.current_is('-'):
-            self.peek()
-
-        ch = self.current_peek()
-        is_id = self.is_char_id_start(ch)
-        self.reset_peek()
-        return is_id
+        """TODO: Implement this function"""
+        pass
 
     def is_number_start(self):
-        if self.current_is('-'):
-            self.peek()
+        """TODO: Implement this function"""
+        pass
 
-        cc = ord(self.current_peek())
-        is_digit = cc >= 48 and cc <= 57
-        self.reset_peek()
+    def is_char_pattern_start(self, ch):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_pattern_start(self):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_next_line_zero_four_style_comment(self):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_next_line_comment(self, level=-1):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_next_line_variant_start(self):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_next_line_attribute_start(self):
+        """TODO: Implement this function"""
+        pass
+
+    def is_peek_next_line_pattern_start(self):
+        """TODO: Implement this function"""
+        pass
+
+    def skip_to_next_entry_start(self):
+        """TODO: Implement this function"""
+        pass
+
+    def take_id_start(self, allow_term):
+        """TODO: Implement this function"""
+        pass
+
+    def take_id_char(self):
+        """TODO: Implement this function"""
+        pass
+
+    def take_variant_name_char(self):
+        """TODO: Implement this function"""
+        pass
+
+    def take_digit(self):
+        """TODO: Implement this function"""
+        pass
+_peek()
         return is_digit
 
     def is_char_pattern_start(self, ch):
@@ -139,28 +141,8 @@ class FTLParserStream(ParserStream):
     #  1 - group comment
     #  2 - resource comment
     def is_peek_next_line_comment(self, level=-1):
-        if not self.current_peek_is('\n'):
-            return False
-
-        i = 0
-
-        while (i <= level or (level == -1 and i < 3)):
-            self.peek()
-            if not self.current_peek_is('#'):
-                if i != level and level != -1:
-                    self.reset_peek()
-                    return False
-                break
-            i += 1
-
-        self.peek()
-
-        if self.current_peek() in [' ', '\n']:
-            self.reset_peek()
-            return True
-
-        self.reset_peek()
-        return False
+        """TODO: Implement this function"""
+        pass
 
     def is_peek_next_line_variant_start(self):
         if not self.current_peek_is('\n'):

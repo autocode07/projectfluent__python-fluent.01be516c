@@ -32,7 +32,8 @@ def with_span(fn):
 
 class FluentParser(object):
     def __init__(self, with_spans=True):
-        self.with_spans = with_spans
+        """TODO: Implement this function"""
+        pass
 
     def parse(self, source):
         ps = FTLParserStream(source)

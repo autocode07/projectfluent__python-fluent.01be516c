@@ -5,7 +5,8 @@ import json
 
 
 def in_canonical_order(item):
-    return canonical_order.index(item)
+    """TODO: Implement this function"""
+    pass
 
 
 cldr_plurals = json.loads(

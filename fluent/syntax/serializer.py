@@ -272,7 +272,8 @@ def serialize_identifier(identifier):
 
 
 def serialize_variant_name(symbol):
-    return symbol.name
+    """TODO: Implement this function"""
+    pass
 
 
 def serialize_variant_key(key):
