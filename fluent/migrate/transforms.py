@@ -94,16 +94,6 @@ class Transform(FTL.BaseNode):
     def flatten_elements(elements):
         '''Flatten a list of FTL nodes into valid Pattern's elements'''
         flattened = []
-        for element in elements:
-            if isinstance(element, FTL.Pattern):
-                flattened.extend(element.elements)
-            elif isinstance(element, FTL.PatternElement):
-                flattened.append(element)
-            elif isinstance(element, FTL.Expression):
-                flattened.append(FTL.Placeable(element))
-            else:
-                raise RuntimeError(
-                    'Expected Pattern, PatternElement or Expression')
         return flattened
 
     @staticmethod
