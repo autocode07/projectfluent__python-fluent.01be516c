@@ -140,11 +140,7 @@ class Source(Transform):
     """
 
     def __init__(self, path, key):
-        if path.endswith('.ftl'):
-            raise NotSupportedError(
-                'Migrating translations from Fluent files is not supported '
-                '({})'.format(path))
-
+        """TODO: Implement this function"""
         self.path = path
         self.key = key
 
