@@ -140,16 +140,13 @@ class Source(Transform):
     """
 
     def __init__(self, path, key):
-        if path.endswith('.ftl'):
-            raise NotSupportedError(
-                'Migrating translations from Fluent files is not supported '
-                '({})'.format(path))
-
+        """Initialize the Source with path and key."""
         self.path = path
         self.key = key
 
     def __call__(self, ctx):
-        return ctx.get_source(self.path, self.key)
+        """Retrieve the translation value from the context."""
+        return ctx.get_legacy_source(self.path, self.key)
 
 
 class COPY(Source):
